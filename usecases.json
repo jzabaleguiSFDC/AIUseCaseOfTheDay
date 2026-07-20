@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Pre Sales (Scope, gaps, comparisons, experience, ...)",
+    "description": "Using AI, when we get an RFP or a project request, based on the scope and the cloud we search across all Salesforce Drive, Slack, Org62, SF Official Doc,... we double check the scope against existing projects, analyse the product gaps and rate them, etc.. and we obtain:\n- Exec Summary\n- What the client is asking for\n- SF fit vs Requirements\n- Critical Gaps\n- Target Architecture\n- What we have in SF Drive\n- Cost and Drivers\n- Pricing scenarios\n- Project Phases\n- Implementation Plan\n- Risks\n- Competition\n...",
+    "stage": "Pre-sale",
+    "tools": ["Slackbot", "ClaudeCode", "Gemini Chat", "Notebook"],
+    "inputs": "Documents from the customer, All SF Google Drive, All Slack, All Org62",
+    "integration": "Yes (google, slack)",
+    "timeSaved": "40-80h at least",
+    "steps": "",
+    "link": "",
+    "submittedBy": "David Ansado",
+    "timestamp": "Jul 16, 2026, 6:20:05 AM"
+  },
+  {
+    "title": "AI for SF developers",
+    "description": "Use an AI harness specialized in SF software development.",
+    "stage": "Implementation",
+    "tools": ["pi.dev", "ollama", "Gemini Chat"],
+    "inputs": "customer documentation, salesforce official skills, project code base, project best practices",
+    "integration": "I built inside my own MCP to run the apex tests and analyze the results and to launch queries from the pi.dev environment to feed the agents with real data.",
+    "timeSaved": "In the last sprint, 5 days",
+    "steps": "1. Download pi from https://pi.dev/\n2. Connect to your favorite AI model (local models can be used too)\n3. Feed the agents with documentation. Including your personal preferences regarding styles and other best practices\n4. Feed with the project code base to give the agents complete knowledge of the previous work",
+    "link": "",
+    "submittedBy": "Javier Suárez Jiménez",
+    "timestamp": "Jul 16, 2026, 6:59:34 AM"
+  },
+  {
+    "title": "Coverage Analysis: CPQ+Billing vs Revenue Cloud RLM — AI-powered assessment for MUSA",
+    "description": "MUSA (Mantenimiento Urbano, S.A.) runs a heavily customised Salesforce CPQ + Billing implementation (multi-company: MUSA, SMARTCONTA, HIDROSMART). The account team needed to understand what it would take to migrate to Revenue Lifecycle Management (RLM), covering ~11 functional areas, complex Spanish fiscal compliance (VeriFACTU/SII), SEPA billing, and a multi-entity architecture — analysis that would typically take weeks manually.",
+    "stage": "Support",
+    "tools": ["Slackbot", "ClaudeCode"],
+    "inputs": "Musa Code Repository, Musa functional requirements, customer presentations and meeting transcripts",
+    "integration": "mcp-adaptor, google-workspace, search in product documentation",
+    "timeSaved": "What used to be a 2-week workshop was done overnight in Slack, with the client-ready report iterated directly with the account team — no copy-paste, no external tools, no post-processing.",
+    "steps": "1. Loaded the existing MUSA CPQ+Billing technical and functional reports into a local folder.\n2. Used Claude to generate two coverage reports using all the skills regarding product analysis — one technical, one functional.\n3. Used Slackbot (Claude) to create a canvas with the initial analysis reports.\n4. Used Slackbot (Claude) iteratively to analyse OOB coverage per functional area against RLM Summer '26 capabilities.\n5. Generated a structured assessment covering: coverage classification (OOB / Config / Custom / Gap), effort estimates per area, ISV partner recommendations, and a phased migration roadmap.\n6. Iterated on findings directly in Slack with the account team and our Region Leader, refining risk flags and recommendations in real time.",
+    "link": "https://salesforce.enterprise.slack.com/docs/T01G0063H29/F0BGU2YSWEB",
+    "submittedBy": "Alfonso Serna Gilabert",
+    "timestamp": "Jul 16, 2026, 7:27:20 AM"
+  },
+  {
+    "title": "Slide Translator — Google Slides Language Translator",
+    "description": "Google Docs has a native translate feature, but Slides doesn't. The marketplace extensions either have a cost, are third-party, or aren't clear on data safety — so I built one we can trust and own. We ran into this need working with mixed teams and international customers — material originally created in a local language due to documentation constraints had to be shared across global teams like GDC, and there was no safe, cost-free way to do it natively in Slides. Even the latest AI models don't handle this well — they struggle to translate Slides content while fully respecting formatting, and processing large decks through an LLM comes with a real token cost.",
+    "stage": "Discovery",
+    "tools": ["Cursor", "Gemini Chat"],
+    "inputs": "google slides docs to test, test results, my own instructions",
+    "integration": "Yes, google translate API",
+    "timeSaved": "From 30' to hours depending on the Google Slide size and text content required to be shared",
+    "steps": "Yes, check readme in https://git.soma.salesforce.com/clemente-sanchez/google-slides-translator",
+    "link": "https://git.soma.salesforce.com/clemente-sanchez/google-slides-translator",
+    "submittedBy": "Clemente Sanchez",
+    "timestamp": "Jul 16, 2026, 11:45:35 AM"
+  },
+  {
+    "title": "Salesforce Code Analyzer vulnerabilities analysis",
+    "description": "Our customer was concerned about the vulnerabilities they found in our tools, so I built a tool with Claude Code that extracts the last version of SFA, reads the manifests and looks for the latest vulnerabilities found, and compares and justifies our findings against the customer's security team.",
+    "stage": "Deploy",
+    "tools": ["Cursor", "ClaudeCode", "Gemini Chat"],
+    "inputs": "GH repository + Customer's PDF with the security analysis",
+    "integration": "Yes: help.salesforce.com",
+    "timeSaved": "72-96h",
+    "steps": "I can share the tool and both steps: deterministic data parse and extraction, and the skill I created to run the analysis again if needed (I used it with the last 3 versions of the SFA).",
+    "link": "",
+    "submittedBy": "José Merayo",
+    "timestamp": "Jul 19, 2026, 11:16:32 AM"
+  },
+  {
+    "title": "Code Review and Reverse Engineering of Ad-Hoc Developments",
+    "description": "Performing code reviews and analyzing different system objects within the Mapfre project to understand the underlying business logic and technical justification for each custom (ad-hoc) development.",
+    "stage": "Support",
+    "tools": ["Cursor", "ClaudeCode"],
+    "inputs": "Source code files, system object definitions, and existing technical/functional documentation.",
+    "integration": "Direct IDE integration via Cursor and CLI integration via Claude Code.",
+    "timeSaved": "15-20 hours",
+    "steps": "• Open the target codebase or specific object within the Cursor IDE.\n• Highlight the ad-hoc code block or object definition.\n• Use the prompt: \"Analyze this code/object in the context of the project. Explain the underlying business logic, dependencies, and why this custom approach was likely implemented over standard functionalities.\"\n• Use Claude Code via CLI to cross-reference multiple files and map out dependencies across the broader system architecture.",
+    "link": "",
+    "submittedBy": "Carol Benítez",
+    "timestamp": "Jul 20, 2026, 6:27:47 AM"
+  }
+]

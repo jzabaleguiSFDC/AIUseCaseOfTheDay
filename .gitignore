@@ -1,0 +1,11 @@
+# Large binary template (88MB) — not needed for the pipeline
+Salesforce Corporate Template 2026.pptx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
